@@ -9,11 +9,11 @@ namespace TimSort
 
         public static void Sort<T>(T[] array) where T : IComparable<T>
         {
-            int n = array.Length;
-            if (array == null || n < 2)
+            if (array == null || array.Length < 2)
             {
                 return; // Nada a ordenar
             }
+            int n = array.Length;
 
             // Passo 1: Ordenar subarrays (runs) de tamanho RUN_SIZE usando Insertion Sort.
             for (int i = 0; i < n; i += RUN_SIZE)
